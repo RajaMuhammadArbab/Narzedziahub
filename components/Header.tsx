@@ -24,28 +24,28 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-slate-800/80 dark:bg-[#090d16]/80">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/80 backdrop-blur-xl transition-colors duration-200">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
           aria-label={`${SITE_NAME} – strona główna`}
-          className="flex shrink-0 items-center transition hover:opacity-90"
+          className="flex shrink-0 items-center transition duration-150 hover:opacity-85"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/logo-light.png"
             alt={SITE_NAME}
-            width={164}
-            height={36}
-            className="h-8 w-auto dark:hidden sm:h-9"
+            width={136}
+            height={30}
+            className="h-7 w-auto dark:hidden sm:h-8"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/logo-dark.png"
             alt={SITE_NAME}
-            width={164}
-            height={36}
-            className="hidden h-8 w-auto dark:block sm:h-9"
+            width={136}
+            height={30}
+            className="hidden h-7 w-auto dark:block sm:h-8"
           />
         </Link>
 
@@ -59,10 +59,11 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-xl px-3.5 py-2 text-sm font-medium transition ${
+                aria-current={active ? 'page' : undefined}
+                className={`rounded-xl px-3.5 py-2 text-sm font-medium transition duration-150 ${
                   active
-                    ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
+                    ? 'bg-accent-soft font-semibold text-accent-text'
+                    : 'text-muted hover:bg-surface-muted hover:text-ink'
                 }`}
               >
                 {item.label}
@@ -76,11 +77,11 @@ export function Header() {
             type="button"
             onClick={openCommandPalette}
             aria-label="Szybkie wyszukiwanie narzędzi (Ctrl+K)"
-            className="inline-flex h-10 items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50/80 px-3 text-sm text-slate-500 transition hover:border-indigo-300 hover:bg-white hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-400 dark:hover:border-indigo-700 dark:hover:text-slate-200"
+            className="inline-flex h-9 items-center gap-2 rounded-xl border border-line bg-surface-muted/70 px-3 text-xs font-medium text-muted transition duration-150 hover:border-accent-from/50 hover:bg-surface hover:text-ink focus:outline-none focus:ring-2 focus:ring-accent-from/35"
           >
-            <Search className="h-4 w-4 text-indigo-500" aria-hidden="true" />
-            <span className="hidden sm:inline">Szukaj narzędzia...</span>
-            <kbd className="hidden rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-sans text-[10px] font-semibold text-slate-400 md:inline-block dark:border-slate-700 dark:bg-slate-800">
+            <Search className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
+            <span className="hidden sm:inline">Szukaj...</span>
+            <kbd className="hidden rounded-md border border-line bg-surface px-1.5 py-0.5 font-sans text-[10px] font-semibold text-muted md:inline-block">
               Ctrl K
             </kbd>
           </button>
@@ -92,9 +93,9 @@ export function Header() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Zamknij menu' : 'Otwórz menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100 lg:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-ink transition duration-150 hover:bg-surface-muted lg:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
@@ -102,7 +103,7 @@ export function Header() {
       {mobileOpen && (
         <nav
           aria-label="Nawigacja mobilna"
-          className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden dark:border-slate-800 dark:bg-[#090d16]"
+          className="border-t border-line bg-surface px-4 py-3 lg:hidden"
         >
           <ul className="space-y-1">
             {NAV_LINKS.map((item) => {
@@ -115,10 +116,10 @@ export function Header() {
                   <Link
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                    className={`block rounded-xl px-3.5 py-2.5 text-sm font-medium transition duration-150 ${
                       active
-                        ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
-                        : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                        ? 'bg-accent-soft font-semibold text-accent-text'
+                        : 'text-muted hover:bg-surface-muted hover:text-ink'
                     }`}
                   >
                     {item.label}

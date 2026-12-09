@@ -60,16 +60,16 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const otherPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <JsonLd data={articleSchema} />
 
       <Breadcrumbs items={breadcrumbs} />
 
       <article className="card-surface p-6 sm:p-10">
-        <header className="border-b border-slate-200 pb-6 dark:border-slate-800">
-          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <span className="rounded-full bg-indigo-50 px-3 py-1 font-semibold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+        <header className="border-b border-line pb-6">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
+            <span className="rounded-full bg-accent-soft px-3 py-1 font-semibold text-accent-text">
               {post.category}
             </span>
             <time dateTime={post.publishedAt}>{formatPolishDate(post.publishedAt)}</time>
@@ -79,19 +79,19 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             </span>
           </div>
 
-          <h1 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+          <h1 className="mt-4 break-words font-heading text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
             {post.title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
             {post.excerpt}
           </p>
         </header>
 
         {/* Powiązane narzędzie CTA */}
-        <div className="my-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 dark:border-indigo-900/60 dark:bg-indigo-950/30">
+        <div className="my-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface-muted/60 p-4">
           <div className="flex items-center gap-3">
-            <Wrench className="h-5 w-5 shrink-0 text-indigo-600 dark:text-indigo-400" />
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+            <Wrench className="h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
+            <p className="text-sm font-medium text-ink">
               Chcesz od razu policzyć to na swoich danych?
             </p>
           </div>
@@ -110,16 +110,16 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         <div className="space-y-8 pt-2">
           {post.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="font-heading text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
+              <h2 className="font-heading text-xl font-bold text-ink sm:text-2xl">
                 {section.heading}
               </h2>
-              <div className="mt-3 space-y-3 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+              <div className="mt-3 space-y-3 text-base leading-relaxed text-muted">
                 {section.paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
               </div>
               {section.bullets && (
-                <ul className="mt-3 list-disc space-y-1.5 pl-6 text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                <ul className="mt-3 list-disc space-y-1.5 pl-6 text-base leading-relaxed text-muted">
                   {section.bullets.map((b, i) => (
                     <li key={i}>{b}</li>
                   ))}
@@ -129,16 +129,16 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           ))}
         </div>
 
-        <div className="mt-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-6 text-white">
+        <div className="result-banner mt-10">
           <h2 className="font-heading text-xl font-bold">Wypróbuj darmowe narzędzie online</h2>
-          <p className="mt-1.5 text-sm text-indigo-100">
+          <p className="mt-1.5 text-sm opacity-90">
             Zaoszczędź czas i skorzystaj z naszego bezpłatnego kalkulatora lub generatora dokumentów
             bezpośrednio w przeglądarce.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
               href={`/${post.relatedToolSlug}`}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-indigo-700 shadow-sm transition hover:bg-indigo-50"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-teal-800 shadow-sm transition duration-150 hover:bg-teal-50"
             >
               {post.relatedToolLabel}
               <ArrowRight className="h-4 w-4" />
@@ -146,7 +146,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             {post.secondaryLink && (
               <Link
                 href={post.secondaryLink.href}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/30 bg-white/15 px-4 py-2.5 text-sm font-semibold text-current transition duration-150 hover:bg-white/25"
               >
                 {post.secondaryLink.label}
               </Link>
@@ -155,32 +155,30 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </div>
       </article>
 
-      <div className="my-8">
-        <AdSlot slotId={ADSENSE_SLOTS.blogBottom} label="Miejsce na reklamę (pod artykułem)" />
-      </div>
+      <AdSlot slotId={ADSENSE_SLOTS.blogBottom} className="mt-8" />
 
-      <section className="mt-10">
-        <h2 className="mb-4 font-heading text-xl font-bold text-slate-900 dark:text-white">
+      <section className="mt-12 border-t border-line pt-10">
+        <h2 className="mb-5 font-heading text-xl font-bold text-ink sm:text-2xl">
           Przeczytaj również
         </h2>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-3">
           {otherPosts.map((item) => (
             <Link
               key={item.slug}
               href={`/blog/${item.slug}`}
-              className="group card-surface flex flex-col justify-between p-5 transition hover:-translate-y-0.5 hover:border-indigo-300 dark:hover:border-indigo-700"
+              className="group card-surface flex flex-col justify-between p-5 transition duration-200 hover:-translate-y-1 hover:border-accent-from/50 hover:shadow-md"
             >
               <div>
-                <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                <span className="text-xs font-semibold text-accent-text">
                   {item.category}
                 </span>
-                <h3 className="mt-1.5 font-heading text-base font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+                <h3 className="mt-1.5 font-heading text-base font-bold text-ink transition duration-150 group-hover:text-accent-text">
                   {item.title}
                 </h3>
               </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent-text">
                 Czytaj dalej
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </span>
             </Link>
           ))}

@@ -18,12 +18,12 @@ declare global {
 
 /**
  * Zarezerwowane miejsce na reklamę Google AdSense.
- * Dopóki ADSENSE_PUBLISHER_ID w lib/config.ts jest pusty lub użytkownik nie wyraził
- * zgody na reklamy, komponent nie ładuje żadnego zewnętrznego skryptu.
+ * Dopóki ADSENSE_PUBLISHER_ID lub slotId w lib/config.ts są puste, komponent nie renderuje
+ * żadnego elementu w DOM (zero pustych odstępów). Skrypty ładują się wyłącznie po zgodzie RODO.
  */
-export function AdSlot({ slotId = '', label = 'Miejsce na reklamę', className = '' }: AdSlotProps) {
+export function AdSlot({ slotId = '', className = '' }: AdSlotProps) {
   const pushed = useRef(false);
-  const isConfigured = Boolean(ADSENSE_PUBLISHER_ID && slotId);
+  const isConfigured = Boolean(ADSENSE_PUBLISHER_ID.trim() && slotId.trim());
 
   useEffect(() => {
     if (!isConfigured || pushed.current) return;
@@ -39,15 +39,7 @@ export function AdSlot({ slotId = '', label = 'Miejsce na reklamę', className =
   }, [isConfigured]);
 
   if (!isConfigured) {
-    return (
-      <aside
-        aria-label="Zarezerwowane miejsce reklamowe"
-        data-ad-slot={slotId || 'unconfigured'}
-        className={`flex min-h-[96px] w-full items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-3 text-center text-xs text-slate-400 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-500 ${className}`}
-      >
-        <span>{label}</span>
-      </aside>
-    );
+    return null;
   }
 
   return (

@@ -382,6 +382,73 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'placa-minimalna-2027-kalkulator-brutto-netto',
+    title: 'Płaca minimalna 2027 i kalkulator brutto–netto – ile dostaniesz na rękę?',
+    excerpt:
+      'Od 1 stycznia 2027 roku minimalna krajowa w Polsce rośnie do 4 950 zł brutto (32,30 zł/h na zleceniu). Sprawdź dokładne wyliczenie netto, ZUS oraz koszt pracodawcy.',
+    publishedAt: '2027-01-02',
+    readTimeMinutes: 5,
+    category: 'Praca i urlop',
+    relatedToolSlug: 'kalkulator-wynagrodzen-2027',
+    relatedToolLabel: 'Policz pensję brutto–netto 2027',
+    secondaryLink: { href: '/kalkulator-urlopu-wypoczynkowego', label: 'Sprawdź wymiar urlopu' },
+    sections: [
+      {
+        heading: 'Nowe stawki minimalne w Polsce od 1 stycznia 2027 roku',
+        paragraphs: [
+          'Od początku 2027 roku minimalne wynagrodzenie za pracę na pełny etat wynosi 4 950,00 zł brutto. Minimalna stawka godzinowa dla umów zlecenia i świadczenia usług wzrosła natomiast do 32,30 zł brutto za godzinę.',
+          'Dla pracownika powyżej 26. roku życia ze złożonym formularzem PIT-2, podstawowymi kosztami uzyskania przychodu (250 zł) i bez PPK oznacza to wypłatę na rękę na poziomie ok. 3 703,93 zł netto.',
+        ],
+      },
+      {
+        heading: 'Co dokładnie jest potrącane z kwoty brutto na umowie o pracę?',
+        paragraphs: [
+          'Z wynagrodzenia brutto w pierwszej kolejności odlicza się składki na ubezpieczenia społeczne ZUS finansowane przez pracownika (łącznie 13,71%): emerytalną (9,76%), rentową (1,50%) oraz chorobową (2,45%). Od pomniejszonej podstawy oblicza się następnie 9% składki zdrowotnej.',
+          'Kolejnym krokiem jest wyliczenie zaliczki na podatek dochodowy PIT (12% w pierwszym progu do 120 000 zł rocznie), pomniejszonej przy złożonym PIT-2 o 300 zł miesięcznie. Jeśli masz mniej niż 26 lat, korzystasz z ulgi dla młodych i nie płacisz PIT aż do limitu 85 528 zł przychodu rocznie.',
+        ],
+      },
+      {
+        heading: 'Umowa zlecenie a minimalna stawka 32,30 zł/h',
+        paragraphs: [
+          'Na umowie zlecenie stawka netto zależy od Twojego statusu ubezpieczeniowego. Student lub uczeń do 26. roku życia otrzymuje pełne 32,30 zł netto za każdą przepracowaną godzinę (zero ZUS i zero PIT). Osoba niebędąca studentem opłaca standardowe składki emerytalno-rentowe i zdrowotną, a składka chorobowa (2,45%) pozostaje dobrowolna.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ekwiwalent-za-urlop-2027-wspolczynnik',
+    title: 'Ekwiwalent za niewykorzystany urlop 2027 – współczynnik i wzór obliczeń',
+    excerpt:
+      'Rozwiązujesz umowę o pracę w 2027 roku i zostały Ci niewykorzystane dni urlopu? Zobacz, jak wyliczyć współczynnik urlopowy 2027 oraz kwotę należnego ekwiwalentu.',
+    publishedAt: '2027-01-08',
+    readTimeMinutes: 4,
+    category: 'Praca i urlop',
+    relatedToolSlug: 'kalkulator-ekwiwalentu-za-urlop',
+    relatedToolLabel: 'Oblicz ekwiwalent za urlop 2027',
+    secondaryLink: { href: '/wypowiedzenie-umowy', label: 'Generator wypowiedzenia' },
+    sections: [
+      {
+        heading: 'Kiedy pracodawca wypłaca ekwiwalent pieniężny za urlop?',
+        paragraphs: [
+          'Zgodnie z art. 171 Kodeksu pracy ekwiwalent za niewykorzystany urlop wypoczynkowy przysługuje wyłącznie w przypadku rozwiązania lub wygaśnięcia stosunku pracy. Dopóki pozostajesz zatrudniony, urlop powinien być wykorzystany w naturze — nie można zamienić go na gotówkę na podstawie porozumienia z pracodawcą.',
+        ],
+      },
+      {
+        heading: 'Jak wylicza się współczynnik urlopowy na 2027 rok?',
+        paragraphs: [
+          'Współczynnik ekwiwalentowy ustala się co roku odrębnie. Od łącznej liczby dni w roku kalendarzowym (365 dni w 2027 r.) odejmuje się wszystkie niedziele, święta ustawowo wolne od pracy przypadające w dni inne niż niedziela oraz dni wolne wynikające z pięciodniowego tygodnia pracy, a wynik dzieli się przez 12.',
+          'Dla osób zatrudnionych na niepełny etat (np. 1/2 lub 3/4 etatu) współczynnik zmniejsza się proporcjonalnie do wymiaru etatu.',
+        ],
+      },
+      {
+        heading: 'Wzór na wysokość ekwiwalentu za 1 dzień i 1 godzinę',
+        paragraphs: [
+          'Aby uzyskać stawkę za 1 dzień urlopu, podziel swoje miesięczne wynagrodzenie brutto przez aktualny współczynnik urlopowy. Następnie wynik podziel przez 8 godzin (norma dobowa) i pomnóż przez liczbę niewykorzystanych godzin urlopu — otrzymasz kwotę brutto, od której pracodawca odprowadzi standardowe składki ZUS i zaliczkę PIT.',
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {

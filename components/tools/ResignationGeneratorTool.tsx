@@ -134,10 +134,10 @@ Potwierdzam odbiór wypowiedzenia:
         <button
           type="button"
           onClick={() => setMode('notice')}
-          className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`rounded-xl px-4 py-2 text-sm font-semibold transition duration-150 ${
             mode === 'notice'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+              ? 'bg-gradient-to-r from-accent-from to-accent-to text-accent-ink shadow-sm'
+              : 'border border-line bg-surface-muted/70 text-ink hover:bg-surface-muted'
           }`}
         >
           Z zachowaniem okresu wypowiedzenia
@@ -145,10 +145,10 @@ Potwierdzam odbiór wypowiedzenia:
         <button
           type="button"
           onClick={() => setMode('mutual')}
-          className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`rounded-xl px-4 py-2 text-sm font-semibold transition duration-150 ${
             mode === 'mutual'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+              ? 'bg-gradient-to-r from-accent-from to-accent-to text-accent-ink shadow-sm'
+              : 'border border-line bg-surface-muted/70 text-ink hover:bg-surface-muted'
           }`}
         >
           Za porozumieniem stron
@@ -156,10 +156,10 @@ Potwierdzam odbiór wypowiedzenia:
         <button
           type="button"
           onClick={() => setMode('without-notice')}
-          className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`rounded-xl px-4 py-2 text-sm font-semibold transition duration-150 ${
             mode === 'without-notice'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+              ? 'bg-gradient-to-r from-accent-from to-accent-to text-accent-ink shadow-sm'
+              : 'border border-line bg-surface-muted/70 text-ink hover:bg-surface-muted'
           }`}
         >
           Bez wypowiedzenia (art. 55 KP)
@@ -168,7 +168,7 @@ Potwierdzam odbiór wypowiedzenia:
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="res-city" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label htmlFor="res-city" className="mb-1 block text-xs font-semibold text-ink">
             Miejscowość
           </label>
           <input
@@ -180,7 +180,7 @@ Potwierdzam odbiór wypowiedzenia:
           />
         </div>
         <div>
-          <label htmlFor="res-date" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label htmlFor="res-date" className="mb-1 block text-xs font-semibold text-ink">
             Data sporządzenia pisma
           </label>
           <input
@@ -193,7 +193,7 @@ Potwierdzam odbiór wypowiedzenia:
         </div>
 
         <div>
-          <label htmlFor="res-emp-name" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label htmlFor="res-emp-name" className="mb-1 block text-xs font-semibold text-ink">
             Imię i nazwisko pracownika
           </label>
           <input
@@ -205,7 +205,7 @@ Potwierdzam odbiór wypowiedzenia:
           />
         </div>
         <div>
-          <label htmlFor="res-emp-addr" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label htmlFor="res-emp-addr" className="mb-1 block text-xs font-semibold text-ink">
             Adres pracownika
           </label>
           <input
@@ -218,7 +218,7 @@ Potwierdzam odbiór wypowiedzenia:
         </div>
 
         <div>
-          <label htmlFor="res-comp-name" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label htmlFor="res-comp-name" className="mb-1 block text-xs font-semibold text-ink">
             Nazwa pracodawcy
           </label>
           <input
@@ -230,7 +230,7 @@ Potwierdzam odbiór wypowiedzenia:
           />
         </div>
         <div>
-          <label htmlFor="res-comp-addr" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label htmlFor="res-comp-addr" className="mb-1 block text-xs font-semibold text-ink">
             Adres pracodawcy
           </label>
           <input
@@ -243,7 +243,7 @@ Potwierdzam odbiór wypowiedzenia:
         </div>
 
         <div>
-          <label htmlFor="res-contract" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label htmlFor="res-contract" className="mb-1 block text-xs font-semibold text-ink">
             Data zawarcia umowy o pracę
           </label>
           <input
@@ -257,7 +257,7 @@ Potwierdzam odbiór wypowiedzenia:
 
         {mode === 'notice' && (
           <div>
-            <label htmlFor="res-period" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="res-period" className="mb-1 block text-xs font-semibold text-ink">
               Okres wypowiedzenia
             </label>
             <select
@@ -277,7 +277,7 @@ Potwierdzam odbiór wypowiedzenia:
 
         {mode !== 'without-notice' && (
           <div>
-            <label htmlFor="res-end" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="res-end" className="mb-1 block text-xs font-semibold text-ink">
               {mode === 'mutual' ? 'Proponowany dzień rozwiązania umowy' : 'Data upływu okresu wypowiedzenia'}
             </label>
             <input
@@ -292,10 +292,10 @@ Potwierdzam odbiór wypowiedzenia:
       </div>
 
       {/* Podgląd dokumentu */}
-      <div className="space-y-3">
+      <div className="space-y-3 border-t border-line pt-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-heading text-base font-bold text-slate-900 dark:text-white">
-            Gotowa treść dokumentu (do skopiowania do Worda lub pobrania jako PDF)
+          <h2 className="font-heading text-base font-bold text-ink">
+            Gotowa treść dokumentu
           </h2>
           <div className="flex flex-wrap gap-2">
             <CopyButton text={generatedText} label="Kopiuj treść (Word / DOCX)" />
@@ -311,10 +311,10 @@ Potwierdzam odbiór wypowiedzenia:
           </div>
         </div>
 
-        <pre className="whitespace-pre-wrap rounded-2xl border border-slate-200 bg-slate-50 p-6 font-sans text-sm leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200">
+        <pre className="max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-2xl border border-line bg-surface-muted/60 p-4 font-sans text-sm leading-relaxed text-ink sm:p-6">
           {generatedText}
         </pre>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-xs text-muted">
           Wzór ma charakter informacyjny i nie stanowi porady prawnej.
         </p>
       </div>

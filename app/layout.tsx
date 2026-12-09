@@ -15,6 +15,7 @@ const inter = Inter({
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin', 'latin-ext'],
+  weight: ['700', '800'],
   variable: '--font-plus-jakarta',
   display: 'swap',
 });
@@ -63,7 +64,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col font-sans">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="min-w-0 flex-1">{children}</main>
         <Footer />
         <CommandPalette />
         <CookieBanner />

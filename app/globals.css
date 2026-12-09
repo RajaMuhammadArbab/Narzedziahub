@@ -2,13 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg: 247 248 252; /* #F7F8FC */
+  --surface: 255 255 255; /* #FFFFFF */
+  --surface-muted: 240 243 250;
+  --text: 11 16 32; /* #0B1020 */
+  --muted: 91 100 120; /* #5B6478 */
+  --border: 230 233 242; /* #E6E9F2 */
+
+  /* Primary accent: deep teal-emerald gradient (#0F766E to #14B8A6) */
+  --accent-from: 15 118 110;
+  --accent-to: 20 184 166;
+  --accent-text: 15 118 110;
+  --accent-soft: rgba(15, 118, 110, 0.09);
+  --accent-ink: 255 255 255;
+
+  /* Secondary accent: warm amber (#F59E0B) used sparingly for badges */
+  --amber: 245 158 11;
+}
+
+.dark {
+  --bg: 10 15 28; /* #0A0F1C */
+  --surface: 18 26 43; /* #121A2B */
+  --surface-muted: 23 33 54;
+  --text: 234 240 255; /* #EAF0FF */
+  --muted: 154 166 190;
+  --border: 31 42 68; /* #1F2A44 */
+
+  /* Slightly brighter teal-emerald accents for dark surfaces */
+  --accent-from: 20 184 166;
+  --accent-to: 45 212 191;
+  --accent-text: 45 212 191;
+  --accent-soft: rgba(20, 184, 166, 0.14);
+  --accent-ink: 4 47 46;
+
+  --amber: 251 191 36;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
-    @apply bg-[#f8fafc] text-slate-900 antialiased transition-colors duration-200 dark:bg-[#090d16] dark:text-slate-100;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--text));
+    overflow-x: clip;
+    @apply antialiased transition-colors duration-200;
   }
 
   h1,
@@ -20,31 +61,72 @@
 }
 
 @layer utilities {
-  .bg-grid-subtle {
-    background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
-    background-size: 24px 24px;
+  .hero-mesh {
+    background-image:
+      radial-gradient(60% 55% at 20% 10%, rgba(20, 184, 166, 0.16) 0%, transparent 70%),
+      radial-gradient(50% 50% at 80% 15%, rgba(15, 118, 110, 0.14) 0%, transparent 70%),
+      radial-gradient(40% 45% at 50% 85%, rgba(245, 158, 11, 0.06) 0%, transparent 70%);
   }
 
-  .dark .bg-grid-subtle {
-    background-image: radial-gradient(rgba(129, 140, 248, 0.14) 1px, transparent 1px);
-    background-size: 24px 24px;
+  .dark .hero-mesh {
+    background-image:
+      radial-gradient(60% 55% at 20% 10%, rgba(20, 184, 166, 0.18) 0%, transparent 70%),
+      radial-gradient(50% 50% at 80% 15%, rgba(45, 212, 191, 0.14) 0%, transparent 70%),
+      radial-gradient(40% 45% at 50% 85%, rgba(251, 191, 36, 0.06) 0%, transparent 70%);
   }
 }
 
 @layer components {
   .card-surface {
-    @apply rounded-2xl border border-slate-200/90 bg-white/95 shadow-[0_1px_3px_rgba(15,23,42,0.04),0_8px_24px_-12px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-800/90 dark:bg-slate-900/85 dark:shadow-[0_1px_3px_rgba(0,0,0,0.3),0_12px_28px_-12px_rgba(0,0,0,0.45)];
+    background-color: rgb(var(--surface));
+    border: 1px solid rgb(var(--border));
+    @apply min-w-0 rounded-3xl shadow-[0_1px_2px_rgba(11,16,32,0.03),0_10px_28px_-14px_rgba(11,16,32,0.08)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.35),0_14px_32px_-14px_rgba(0,0,0,0.55)];
+  }
+
+  .card-soft-glass {
+    background-color: rgb(var(--surface) / 0.88);
+    border: 1px solid rgb(var(--border));
+    @apply min-w-0 rounded-3xl backdrop-blur-md shadow-[0_1px_2px_rgba(11,16,32,0.03),0_12px_30px_-14px_rgba(11,16,32,0.08)];
   }
 
   .input-field {
-    @apply w-full rounded-xl border border-slate-300/90 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700/90 dark:bg-slate-950/90 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-indigo-400;
+    background-color: rgb(var(--surface));
+    color: rgb(var(--text));
+    border: 1px solid rgb(var(--border));
+    @apply w-full min-w-0 max-w-full rounded-xl px-3.5 py-2.5 text-sm placeholder:text-muted shadow-sm transition duration-150 focus:border-accent-from focus:outline-none focus:ring-2 focus:ring-accent-from/25;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-500/20 transition hover:from-indigo-500 hover:via-violet-500 hover:to-purple-500 hover:shadow-md hover:shadow-indigo-500/25 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 disabled:cursor-not-allowed disabled:opacity-50;
+    background-image: linear-gradient(135deg, rgb(var(--accent-from)), rgb(var(--accent-to)));
+    color: rgb(var(--accent-ink));
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold shadow-sm transition duration-200 hover:brightness-105 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-accent-from/40 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700/90 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800;
+    background-color: rgb(var(--surface));
+    color: rgb(var(--text));
+    border: 1px solid rgb(var(--border));
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition duration-150 hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-accent-from/30;
+  }
+
+  .result-banner {
+    background-image: linear-gradient(135deg, rgb(var(--accent-from)), rgb(var(--accent-to)));
+    color: rgb(var(--accent-ink));
+    @apply rounded-3xl p-6 shadow-md;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
   }
 }

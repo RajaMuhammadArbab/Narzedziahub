@@ -46,10 +46,10 @@ export function NoticePeriodCalculatorTool() {
         <button
           type="button"
           onClick={() => setContractKind('regular')}
-          className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`rounded-xl px-4 py-2 text-sm font-semibold transition duration-150 ${
             contractKind === 'regular'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+              ? 'bg-gradient-to-r from-accent-from to-accent-to text-accent-ink shadow-sm'
+              : 'border border-line bg-surface-muted/70 text-ink hover:bg-surface-muted'
           }`}
         >
           Umowa na czas określony / nieokreślony
@@ -57,10 +57,10 @@ export function NoticePeriodCalculatorTool() {
         <button
           type="button"
           onClick={() => setContractKind('trial')}
-          className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`rounded-xl px-4 py-2 text-sm font-semibold transition duration-150 ${
             contractKind === 'trial'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+              ? 'bg-gradient-to-r from-accent-from to-accent-to text-accent-ink shadow-sm'
+              : 'border border-line bg-surface-muted/70 text-ink hover:bg-surface-muted'
           }`}
         >
           Umowa na okres próbny
@@ -73,9 +73,9 @@ export function NoticePeriodCalculatorTool() {
             <div>
               <label
                 htmlFor="notice-years"
-                className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+                className="mb-1.5 block text-sm font-semibold text-ink"
               >
-                Lata pracy u obecnego pracodawcy
+                Lata pracy u pracodawcy
               </label>
               <input
                 id="notice-years"
@@ -90,9 +90,9 @@ export function NoticePeriodCalculatorTool() {
             <div>
               <label
                 htmlFor="notice-months"
-                className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+                className="mb-1.5 block text-sm font-semibold text-ink"
               >
-                Dodatkowe miesiące pracy
+                Dodatkowe miesiące
               </label>
               <input
                 id="notice-months"
@@ -111,7 +111,7 @@ export function NoticePeriodCalculatorTool() {
           <div className="sm:col-span-2">
             <label
               htmlFor="trial-duration"
-              className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+              className="mb-1.5 block text-sm font-semibold text-ink"
             >
               Okres, na jaki zawarto umowę próbną
             </label>
@@ -131,9 +131,9 @@ export function NoticePeriodCalculatorTool() {
         <div>
           <label
             htmlFor="submission-date"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
-            Planowana data złożenia wypowiedzenia
+            Planowana data złożenia
           </label>
           <input
             id="submission-date"
@@ -145,35 +145,35 @@ export function NoticePeriodCalculatorTool() {
         </div>
       </div>
 
-      <div className="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-6 text-white shadow-md">
+      <div className="result-banner">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-100">
+            <p className="text-xs font-semibold uppercase tracking-wider opacity-85">
               Twój okres wypowiedzenia
             </p>
             <p className="mt-1 font-heading text-4xl font-extrabold sm:text-5xl">
               {result.periodLabel}
             </p>
             {result.endDatePolish && (
-              <p className="mt-2 text-sm text-indigo-100">
-                Umowa rozwiąże się w dniu: <strong className="text-white">{result.endDatePolish}</strong>
+              <p className="mt-2 text-sm opacity-90">
+                Umowa rozwiąże się w dniu: <strong>{result.endDatePolish}</strong>
               </p>
             )}
           </div>
           <CopyButton
             text={summary}
             label="Kopiuj wynik"
-            className="border-white/30 bg-white/15 text-white hover:bg-white/25 dark:border-white/30 dark:bg-white/15 dark:text-white"
+            className="border-white/25 bg-white/15 text-current hover:bg-white/25 dark:border-black/15 dark:bg-black/10"
           />
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-        <p className="max-w-2xl text-sm text-slate-700 dark:text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface-muted/60 p-4">
+        <p className="max-w-lg text-sm text-muted">
           {result.ruleExplanation}
         </p>
         <Link href="/wypowiedzenie-umowy" className="btn-primary shrink-0">
-          Wygeneruj pismo wypowiedzenia →
+          Wygeneruj pismo →
         </Link>
       </div>
     </div>

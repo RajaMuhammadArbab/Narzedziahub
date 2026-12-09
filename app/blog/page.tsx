@@ -21,15 +21,15 @@ export default function BlogIndexPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
       <header className="mb-10">
-        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="break-words font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
           Poradnik i artykuły praktyczne
         </h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
           Zrozumiałe wyjaśnienia przepisów prawa pracy, podatków VAT, planowania urlopu w 2027 roku
           oraz wskazówki dotyczące dokumentów firmowych i rekrutacyjnych.
         </p>
@@ -39,11 +39,11 @@ export default function BlogIndexPage() {
         {BLOG_POSTS.map((post) => (
           <article
             key={post.slug}
-            className="group card-surface flex flex-col justify-between p-6 transition duration-200 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md dark:hover:border-indigo-700"
+            className="group card-surface flex flex-col justify-between p-6 transition duration-200 hover:-translate-y-1 hover:border-accent-from/50 hover:shadow-lg sm:p-7"
           >
             <div>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
+                <span className="rounded-full bg-accent-soft px-3 py-1 font-semibold text-accent-text">
                   {post.category}
                 </span>
                 <time dateTime={post.publishedAt}>{formatPolishDate(post.publishedAt)}</time>
@@ -53,27 +53,27 @@ export default function BlogIndexPage() {
                 </span>
               </div>
 
-              <h2 className="mt-3 font-heading text-xl font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+              <h2 className="mt-4 font-heading text-xl font-bold text-ink transition duration-150 group-hover:text-accent-text">
                 <Link href={`/blog/${post.slug}`}>{post.title}</Link>
               </h2>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-2.5 text-sm leading-relaxed text-muted">
                 {post.excerpt}
               </p>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
               <Link
                 href={`/blog/${post.slug}`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text"
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 Czytaj artykuł
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
                 href={`/${post.relatedToolSlug}`}
-                className="text-xs font-medium text-slate-500 underline-offset-2 hover:text-indigo-600 hover:underline dark:text-slate-400"
+                className="text-xs font-medium text-muted underline-offset-2 transition duration-150 hover:text-accent-text hover:underline"
               >
                 {post.relatedToolLabel}
               </Link>

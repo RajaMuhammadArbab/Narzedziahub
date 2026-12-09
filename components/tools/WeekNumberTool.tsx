@@ -31,19 +31,19 @@ export function WeekNumberTool() {
   return (
     <div className="space-y-6">
       {todayInfo && (
-        <div className="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-6 text-white shadow-md">
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-100">
+        <div className="result-banner">
+          <p className="text-xs font-semibold uppercase tracking-wider opacity-85">
             Dzisiaj ({formatPolishDate(todayInfo.dateIso)}, {todayInfo.dayOfWeekName})
           </p>
           <div className="mt-2 flex flex-wrap items-baseline gap-3">
             <span className="font-heading text-4xl font-extrabold sm:text-5xl">
               Tydzień {todayInfo.isoWeek}
             </span>
-            <span className="text-sm text-indigo-100">
+            <span className="text-sm opacity-90">
               ({formatPolishDate(todayInfo.weekStartIso)} – {formatPolishDate(todayInfo.weekEndIso)})
             </span>
           </div>
-          <p className="mt-2 text-sm text-indigo-100">
+          <p className="mt-2 text-sm opacity-90">
             To {todayInfo.dayOfYear}. dzień roku z {todayInfo.totalDaysInYear}. Do końca roku
             pozostało {todayInfo.daysRemainingInYear} dni.
           </p>
@@ -54,7 +54,7 @@ export function WeekNumberTool() {
         <div className="max-w-xs flex-1">
           <label
             htmlFor="week-date-input"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
             Sprawdź numer tygodnia dla dowolnej daty
           </label>
@@ -80,44 +80,44 @@ export function WeekNumberTool() {
 
       {selectedInfo && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-4 dark:border-indigo-800 dark:bg-indigo-950/40">
-            <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
+          <div className="rounded-2xl border border-accent-from/30 bg-accent-soft p-4">
+            <p className="text-xs font-medium text-muted">
               Numer tygodnia (ISO 8601)
             </p>
-            <p className="mt-1 font-heading text-3xl font-extrabold text-indigo-700 dark:text-indigo-300">
+            <p className="mt-1 font-heading text-3xl font-extrabold text-accent-text">
               {selectedInfo.isoWeek}
             </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-muted">
               Rok ISO: {selectedInfo.isoYear}
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-950/50">
-            <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Zakres tygodnia</p>
-            <p className="mt-1 font-heading text-base font-bold text-slate-900 dark:text-white">
+          <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+            <p className="text-xs font-medium text-muted">Zakres tygodnia</p>
+            <p className="mt-1 font-heading text-base font-bold text-ink">
               {formatPolishDate(selectedInfo.weekStartIso)}
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted">
               do {formatPolishDate(selectedInfo.weekEndIso)}
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-950/50">
-            <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Dzień tygodnia</p>
-            <p className="mt-1 font-heading text-xl font-bold capitalize text-slate-900 dark:text-white">
+          <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+            <p className="text-xs font-medium text-muted">Dzień tygodnia</p>
+            <p className="mt-1 font-heading text-xl font-bold capitalize text-ink">
               {selectedInfo.dayOfWeekName}
             </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-muted">
               {selectedInfo.isLeapYear ? 'Rok przestępny (366 dni)' : 'Rok zwykły (365 dni)'}
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-950/50">
-            <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Dzień roku</p>
-            <p className="mt-1 font-heading text-2xl font-bold text-slate-900 dark:text-white">
+          <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+            <p className="text-xs font-medium text-muted">Dzień roku</p>
+            <p className="mt-1 font-heading text-2xl font-bold text-ink">
               {selectedInfo.dayOfYear} / {selectedInfo.totalDaysInYear}
             </p>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-xs text-muted">
               Pozostało: {selectedInfo.daysRemainingInYear} dni
             </p>
           </div>

@@ -43,52 +43,50 @@ export default function TemplateDetailPage({ params }: { params: { slug: string 
   const otherTemplates = DOCUMENT_TEMPLATES.filter((t) => t.slug !== template.slug).slice(0, 3);
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
       <header className="mb-8">
-        <span className="mb-3 inline-block rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+        <span className="mb-3 inline-block rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-text">
           Wzór dokumentu
         </span>
-        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="break-words font-heading text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
           {template.title}
         </h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
           {template.explanation}
         </p>
       </header>
 
-      <section className="card-surface p-5 sm:p-7">
+      <section className="card-surface p-6 sm:p-8">
         <TemplateEditor template={template} />
       </section>
 
-      <div className="my-8">
-        <AdSlot slotId={ADSENSE_SLOTS.templateBottom} label="Miejsce na reklamę (wzór pisma)" />
-      </div>
+      <AdSlot slotId={ADSENSE_SLOTS.templateBottom} className="mt-8" />
 
-      <section className="mt-10">
-        <h2 className="mb-4 font-heading text-xl font-bold text-slate-900 dark:text-white">
+      <section className="mt-12 border-t border-line pt-10">
+        <h2 className="mb-5 font-heading text-xl font-bold text-ink sm:text-2xl">
           Inne przydatne wzory
         </h2>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-3">
           {otherTemplates.map((item) => (
             <Link
               key={item.slug}
               href={`/wzory/${item.slug}`}
-              className="group card-surface flex flex-col justify-between p-5 transition hover:-translate-y-0.5 hover:border-indigo-300 dark:hover:border-indigo-700"
+              className="group card-surface flex flex-col justify-between p-5 transition duration-200 hover:-translate-y-1 hover:border-accent-from/50 hover:shadow-md"
             >
               <div>
-                <h3 className="font-heading text-base font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+                <h3 className="font-heading text-base font-bold text-ink transition duration-150 group-hover:text-accent-text">
                   {item.shortTitle}
                 </h3>
-                <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
+                <p className="mt-1.5 text-sm text-muted">
                   {item.description}
                 </p>
               </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-accent-text">
                 Otwórz wzór
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
               </span>
             </Link>
           ))}

@@ -41,8 +41,8 @@ export function TemplateEditor({ template }: { template: DocumentTemplate }) {
     <div className="space-y-8">
       {/* Formularz pól */}
       <div>
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <h2 className="font-heading text-base font-bold text-slate-900 dark:text-white">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-heading text-base font-bold text-ink">
             Uzupełnij dane do wzoru
           </h2>
           <button
@@ -60,7 +60,7 @@ export function TemplateEditor({ template }: { template: DocumentTemplate }) {
             <div key={field.key} className={field.multiline ? 'sm:col-span-2' : ''}>
               <label
                 htmlFor={`tpl-${field.key}`}
-                className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
+                className="mb-1 block text-xs font-semibold text-ink"
               >
                 {field.label}
               </label>
@@ -87,9 +87,9 @@ export function TemplateEditor({ template }: { template: DocumentTemplate }) {
       </div>
 
       {/* Podgląd i eksport */}
-      <div className="space-y-3">
+      <div className="space-y-3 border-t border-line pt-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-heading text-base font-bold text-slate-900 dark:text-white">
+          <h2 className="font-heading text-base font-bold text-ink">
             Gotowy dokument
           </h2>
           <div className="flex flex-wrap gap-2">
@@ -106,11 +106,11 @@ export function TemplateEditor({ template }: { template: DocumentTemplate }) {
           </div>
         </div>
 
-        <pre className="whitespace-pre-wrap rounded-2xl border border-slate-200 bg-slate-50 p-6 font-sans text-sm leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200">
+        <pre className="max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-2xl border border-line bg-surface-muted/60 p-4 font-sans text-sm leading-relaxed text-ink sm:p-6">
           {renderedText}
         </pre>
 
-        <p className="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-2.5 text-xs font-medium text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+        <p className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-medium text-amber-800 dark:text-amber-200">
           Wzór ma charakter informacyjny i nie stanowi porady prawnej.
         </p>
       </div>

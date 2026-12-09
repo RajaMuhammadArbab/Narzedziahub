@@ -27,10 +27,10 @@ export function VatCalculatorTool() {
         <button
           type="button"
           onClick={() => setDirection('netto-to-brutto')}
-          className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`rounded-xl px-4 py-2 text-sm font-semibold transition duration-150 ${
             direction === 'netto-to-brutto'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+              ? 'bg-gradient-to-r from-accent-from to-accent-to text-accent-ink shadow-sm'
+              : 'border border-line bg-surface-muted/70 text-ink hover:bg-surface-muted'
           }`}
         >
           Netto → Brutto (dolicz VAT)
@@ -38,10 +38,10 @@ export function VatCalculatorTool() {
         <button
           type="button"
           onClick={() => setDirection('brutto-to-netto')}
-          className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`rounded-xl px-4 py-2 text-sm font-semibold transition duration-150 ${
             direction === 'brutto-to-netto'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+              ? 'bg-gradient-to-r from-accent-from to-accent-to text-accent-ink shadow-sm'
+              : 'border border-line bg-surface-muted/70 text-ink hover:bg-surface-muted'
           }`}
         >
           Brutto → Netto (wylicz VAT z ceny)
@@ -52,7 +52,7 @@ export function VatCalculatorTool() {
         <div>
           <label
             htmlFor="vat-amount"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
             {direction === 'netto-to-brutto' ? 'Kwota netto (PLN)' : 'Kwota brutto (PLN)'}
           </label>
@@ -68,7 +68,7 @@ export function VatCalculatorTool() {
         </div>
 
         <div>
-          <span className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
+          <span className="mb-1.5 block text-sm font-semibold text-ink">
             Stawka podatku VAT
           </span>
           <div className="grid grid-cols-4 gap-2">
@@ -78,10 +78,10 @@ export function VatCalculatorTool() {
                 type="button"
                 onClick={() => setRate(r)}
                 aria-pressed={rate === r}
-                className={`rounded-xl py-2.5 text-sm font-bold transition ${
+                className={`rounded-xl py-2.5 text-sm font-bold transition duration-150 ${
                   rate === r
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-slate-800'
+                    ? 'bg-gradient-to-r from-accent-from to-accent-to text-accent-ink shadow-sm'
+                    : 'border border-line bg-surface-muted/60 text-ink hover:bg-surface-muted'
                 }`}
               >
                 {r}%
@@ -92,29 +92,29 @@ export function VatCalculatorTool() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-950/60">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="rounded-2xl border border-line bg-surface-muted/60 p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">
             Kwota netto
           </p>
-          <p className="mt-1 font-heading text-2xl font-extrabold text-slate-900 dark:text-white">
+          <p className="mt-1.5 font-heading text-2xl font-extrabold text-ink">
             {formatPln(result.netto)} zł
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-950/60">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="rounded-2xl border border-line bg-surface-muted/60 p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted">
             Podatek VAT ({result.ratePercent}%)
           </p>
-          <p className="mt-1 font-heading text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+          <p className="mt-1.5 font-heading text-2xl font-extrabold text-accent-text">
             {formatPln(result.vat)} zł
           </p>
         </div>
 
-        <div className="rounded-xl border border-indigo-200 bg-indigo-50/80 p-5 dark:border-indigo-800 dark:bg-indigo-950/40">
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+        <div className="rounded-2xl bg-gradient-to-br from-accent-from to-accent-to p-5 text-accent-ink shadow-md">
+          <p className="text-xs font-semibold uppercase tracking-wider opacity-85">
             Kwota brutto
           </p>
-          <p className="mt-1 font-heading text-2xl font-extrabold text-indigo-900 dark:text-white">
+          <p className="mt-1.5 font-heading text-2xl font-extrabold">
             {formatPln(result.brutto)} zł
           </p>
         </div>

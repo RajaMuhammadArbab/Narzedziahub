@@ -58,9 +58,9 @@ export default function Holidays2027Page() {
     >
       <div className="space-y-6">
         {/* Wyróżnienie świąt w sobotę */}
-        <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-4 text-sm text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200">
+        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-900 dark:text-amber-200">
           <div className="flex items-start gap-3">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-amberbadge" aria-hidden="true" />
             <div>
               <p className="font-semibold">
                 Dodatkowe dni wolne do odbioru w 2027 roku ({saturdayHolidays.length} święta w
@@ -78,9 +78,9 @@ export default function Holidays2027Page() {
         </div>
 
         {/* Tabela świąt */}
-        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <div className="overflow-x-auto rounded-2xl border border-line">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600 dark:bg-slate-950 dark:text-slate-400">
+            <thead className="bg-surface-muted/80 text-xs font-semibold uppercase tracking-wider text-muted">
               <tr>
                 <th className="px-4 py-3">Data</th>
                 <th className="px-4 py-3">Dzień tygodnia</th>
@@ -88,38 +88,38 @@ export default function Holidays2027Page() {
                 <th className="px-4 py-3">Uwagi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+            <tbody className="divide-y divide-line">
               {holidays.map((holiday) => (
                 <tr
                   key={holiday.date}
                   className={
                     holiday.isSaturday
-                      ? 'bg-amber-50/40 dark:bg-amber-950/15'
-                      : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40'
+                      ? 'bg-amber-500/5'
+                      : 'transition duration-150 hover:bg-surface-muted/50'
                   }
                 >
-                  <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-900 dark:text-white">
+                  <td className="whitespace-nowrap px-4 py-3 font-semibold text-ink">
                     {formatPolishDate(holiday.date)}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 capitalize text-slate-700 dark:text-slate-300">
+                  <td className="whitespace-nowrap px-4 py-3 capitalize text-muted">
                     {holiday.dayOfWeekName}
                   </td>
-                  <td className="px-4 py-3 font-medium text-slate-900 dark:text-slate-100">
+                  <td className="px-4 py-3 font-medium text-ink">
                     <span className="inline-flex items-center gap-1.5">
                       <CalendarHeart
-                        className="h-4 w-4 shrink-0 text-indigo-500"
+                        className="h-4 w-4 shrink-0 text-accent-text"
                         aria-hidden="true"
                       />
                       {holiday.name}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">
+                  <td className="px-4 py-3 text-xs text-muted">
                     {holiday.isSaturday ? (
-                      <span className="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">
+                      <span className="inline-block rounded-full bg-amber-500/15 px-2.5 py-0.5 font-semibold text-amber-800 dark:text-amber-300">
                         Sobota – dzień wolny do odbioru
                       </span>
                     ) : holiday.isMoveable ? (
-                      <span className="inline-block rounded-full bg-indigo-50 px-2.5 py-0.5 font-medium text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                      <span className="inline-block rounded-full bg-accent-soft px-2.5 py-0.5 font-semibold text-accent-text">
                         Święto ruchome
                       </span>
                     ) : (
@@ -132,10 +132,10 @@ export default function Holidays2027Page() {
           </table>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-indigo-200 bg-indigo-50/70 p-4 dark:border-indigo-900/60 dark:bg-indigo-950/30">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface-muted/60 p-4">
           <div className="flex items-center gap-3">
-            <Sun className="h-5 w-5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+            <Sun className="h-5 w-5 text-accent-text" aria-hidden="true" />
+            <p className="text-sm font-medium text-ink">
               Chcesz zaplanować urlop na 2027 rok, żeby zyskać jak najwięcej wolnego?
             </p>
           </div>

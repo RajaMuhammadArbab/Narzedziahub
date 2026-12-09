@@ -433,6 +433,99 @@ do {{cel}}.
 ....................................................
 (czytelny podpis osoby upoważniającej)`,
   },
+  {
+    slug: 'umowa-kupna-sprzedazy-samochodu',
+    title: 'Umowa kupna-sprzedaży samochodu – gotowy wzór PDF',
+    shortTitle: 'Umowa sprzedaży auta',
+    description:
+      'Kompletna umowa kupna-sprzedaży pojazdu z numerem VIN, przebiegiem, ceną, oświadczeniem o stanie technicznym i miejscem na podpisy stron.',
+    explanation:
+      'Umowa kupna-sprzedaży samochodu jest wymagana do przerejestrowania pojazdu w wydziale komunikacji, zgłoszenia nabycia oraz rozliczenia podatku PCC-3 (2% dla kupującego, jeśli zakup następuje od osoby prywatnej powyżej 1 000 zł).',
+    fields: [
+      { key: 'miejscowosc', label: 'Miejscowość', defaultValue: 'Poznań' },
+      { key: 'data', label: 'Data zawarcia umowy', defaultValue: '15.01.2027' },
+      { key: 'sprzedajacy', label: 'Sprzedający (imię, nazwisko, adres, PESEL, dowód)', defaultValue: 'Adam Nowak, ul. Polna 10, 60-001 Poznań, PESEL: 82030400000, dowód: ABC123456' },
+      { key: 'kupujacy', label: 'Kupujący (imię, nazwisko, adres, PESEL, dowód)', defaultValue: 'Piotr Kowalczyk, ul. Leśna 4, 60-002 Poznań, PESEL: 91061500000, dowód: DEF654321' },
+      { key: 'pojazd', label: 'Marka, model i rok produkcji', defaultValue: 'Toyota Corolla 1.8 Hybrid, rok produkcji 2021' },
+      { key: 'nrRej', label: 'Numer rejestracyjny', defaultValue: 'PO 1234A' },
+      { key: 'vin', label: 'Numer VIN (nadwozia)', defaultValue: 'NMTBZ3BE00R000000' },
+      { key: 'przebieg', label: 'Aktualny przebieg (km)', defaultValue: '78 500 km' },
+      { key: 'cena', label: 'Cena sprzedaży (liczbowo i słownie)', defaultValue: '72 000,00 zł (słownie: siedemdziesiąt dwa tysiące złotych 00/100)' },
+    ],
+    templateBody: `UMOWA KUPNA-SPRZEDAŻY SAMOCHODU
+
+zawarta w dniu {{data}} r. w {{miejscowosc}} pomiędzy:
+
+Sprzedającym: {{sprzedajacy}}
+a
+Kupującym: {{kupujacy}}.
+
+§ 1. Przedmiot umowy
+1. Sprzedający oświadcza, że jest wyłącznym właścicielem pojazdu: {{pojazd}}, numer rejestracyjny: {{nrRej}}, numer nadwozia (VIN): {{vin}}, aktualny przebieg: {{przebieg}}.
+2. Sprzedający oświadcza, że pojazd jest wolny od wad prawnych, praw osób trzecich oraz zajęć sądowych i komorniczych.
+
+§ 2. Cena i płatność
+1. Strony ustalają wartość przedmiotu umowy na kwotę: {{cena}}.
+2. Kupujący zapłacił cenę w całości przy podpisaniu umowy / przelewem na rachunek Sprzedającego*, a Sprzedający potwierdza odbiór zapłaty.
+
+§ 3. Wydanie pojazdu
+1. Wydanie pojazdu wraz z kompletem kluczyków, dowodem rejestracyjnym oraz polisą OC następuje w dniu podpisania niniejszej umowy.
+2. Kupujący oświadcza, że zapoznał się ze stanem technicznym pojazdu i nie wnosi zastrzeżeń.
+3. Koszty podatku od czynności cywilnoprawnych (PCC) ponosi Kupujący.
+
+§ 4. Postanowienia końcowe
+Umowę sporządzono w dwóch jednobrzmiących egzemplarzach, po jednym dla każdej ze stron.
+
+
+....................................................          ....................................................
+            (Sprzedający)                                        (Kupujący)`,
+  },
+  {
+    slug: 'list-motywacyjny',
+    title: 'List motywacyjny po polsku – gotowy wzór do pracy',
+    shortTitle: 'List motywacyjny',
+    description:
+      'Nowoczesny, zwięzły wzór listu motywacyjnego po polsku z polami do uzupełnienia i pobieraniem PDF. Idealne uzupełnienie CV.',
+    explanation:
+      'Dobry list motywacyjny powinien mieć maksymalnie jedną stronę A4, nawiązywać bezpośrednio do ogłoszenia o pracę i pokazywać konkretne korzyści dla pracodawcy, zamiast powtarzać punkt po punkcie całe CV.',
+    fields: [
+      { key: 'miejscowosc', label: 'Miejscowość', defaultValue: 'Warszawa' },
+      { key: 'data', label: 'Data', defaultValue: '18.01.2027' },
+      { key: 'kandydat', label: 'Imię, nazwisko, e-mail i telefon', defaultValue: 'Anna Nowak\nanna.nowak@example.pl | tel. +48 600 123 456' },
+      { key: 'adresat', label: 'Nazwa firmy / Dział rekrutacji', defaultValue: 'Dział Rekrutacji\nFirma XYZ Sp. z o.o.' },
+      { key: 'stanowisko', label: 'Stanowisko z ogłoszenia', defaultValue: 'Specjalista ds. Marketingu Cyfrowego' },
+      {
+        key: 'tresc',
+        label: 'Główna treść listu (doświadczenie i motywacja)',
+        defaultValue:
+          'Od ponad 4 lat zajmuję się prowadzeniem kampanii performance oraz optymalizacją konwersji w e-commerce. W poprzedniej roli odpowiadałam za budżet reklamowy o wartości 80 tys. zł miesięcznie i obniżyłam koszt pozyskania klienta o 22%.\n\nOferta Państwa firmy szczególnie przyciągnęła moją uwagę ze względu na rozwój kanałów własnych oraz międzynarodowe projekty. Chętnie wykorzystam moje doświadczenie w Google Ads, GA4 oraz SEO, aby wspierać dalszy wzrost sprzedaży.',
+        multiline: true,
+      },
+    ],
+    templateBody: `{{miejscowosc}}, {{data}} r.
+
+{{kandydat}}
+
+Do:
+{{adresat}}
+
+LIST MOTYWACYJNY
+Dotyczy: rekrutacji na stanowisko {{stanowisko}}
+
+Szanowni Państwo,
+
+w odpowiedzi na opublikowane ogłoszenie zgłaszam swoją kandydaturę na stanowisko {{stanowisko}}.
+
+{{tresc}}
+
+Będę zaszczycona możliwością omówienia szczegółów mojej aplikacji podczas rozmowy rekrutacyjnej. W załączeniu przesyłam swoje CV.
+
+
+Z poważaniem,
+
+....................................................
+(czytelny podpis)`,
+  },
 ];
 
 export function getTemplateBySlug(slug: string): DocumentTemplate | undefined {

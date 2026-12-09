@@ -9,58 +9,58 @@ export function Footer() {
   };
 
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="mt-20 border-t border-line bg-surface transition-colors duration-200">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Link href="/" aria-label={SITE_NAME} className="inline-block">
+            <Link href="/" aria-label={SITE_NAME} className="inline-block transition duration-150 hover:opacity-85">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/logo-light.png"
                 alt={SITE_NAME}
-                width={145}
-                height={32}
+                width={136}
+                height={30}
                 className="h-7 w-auto dark:hidden"
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/logo-dark.png"
                 alt={SITE_NAME}
-                width={145}
-                height={32}
+                width={136}
+                height={30}
                 className="hidden h-7 w-auto dark:block"
               />
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               Darmowe polskie narzędzia online, kalkulatory i wzory dokumentów. Wszystko działa
               bezpośrednio w Twojej przeglądarce — szybko, prywatnie i bez rejestracji.
             </p>
           </div>
 
           <div>
-            <h2 className="font-heading text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+            <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-ink">
               Popularne narzędzia
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <ul className="mt-3.5 space-y-2.5 text-sm text-muted">
               <li>
-                <Link href="/generator-faktur" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/generator-faktur" className="transition duration-150 hover:text-accent-text">
                   Generator faktur PDF
                 </Link>
               </li>
               <li>
-                <Link href="/kreator-cv" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/kreator-cv" className="transition duration-150 hover:text-accent-text">
                   Kreator CV online
                 </Link>
               </li>
               <li>
-                <Link href="/wypowiedzenie-umowy" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/wypowiedzenie-umowy" className="transition duration-150 hover:text-accent-text">
                   Wypowiedzenie umowy
                 </Link>
               </li>
               <li>
                 <Link
                   href="/kalkulator-urlopu-wypoczynkowego"
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400"
+                  className="transition duration-150 hover:text-accent-text"
                 >
                   Kalkulator urlopu
                 </Link>
@@ -68,7 +68,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/kalkulator-okresu-wypowiedzenia"
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400"
+                  className="transition duration-150 hover:text-accent-text"
                 >
                   Okres wypowiedzenia
                 </Link>
@@ -77,14 +77,14 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-heading text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+            <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-ink">
               Kalendarz i wzory
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <ul className="mt-3.5 space-y-2.5 text-sm text-muted">
               <li>
                 <Link
                   href="/dni-wolne-od-pracy-2027"
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400"
+                  className="transition duration-150 hover:text-accent-text"
                 >
                   Dni wolne od pracy 2027
                 </Link>
@@ -92,7 +92,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/dlugie-weekendy-2027"
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400"
+                  className="transition duration-150 hover:text-accent-text"
                 >
                   Długie weekendy 2027
                 </Link>
@@ -100,18 +100,18 @@ export function Footer() {
               <li>
                 <Link
                   href="/kalkulator-dni-roboczych"
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400"
+                  className="transition duration-150 hover:text-accent-text"
                 >
                   Kalkulator dni roboczych
                 </Link>
               </li>
               <li>
-                <Link href="/wzory" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/wzory" className="transition duration-150 hover:text-accent-text">
                   Wszystkie wzory pism
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/blog" className="transition duration-150 hover:text-accent-text">
                   Poradnik i artykuły
                 </Link>
               </li>
@@ -119,35 +119,35 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-heading text-sm font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-100">
+            <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-ink">
               Informacje i prawo
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <ul className="mt-3.5 space-y-2.5 text-sm text-muted">
               <li>
-                <Link href="/o-nas" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/o-nas" className="transition duration-150 hover:text-accent-text">
                   O nas
                 </Link>
               </li>
               <li>
-                <Link href="/kontakt" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/kontakt" className="transition duration-150 hover:text-accent-text">
                   Kontakt
                 </Link>
               </li>
               <li>
                 <Link
                   href="/polityka-prywatnosci"
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400"
+                  className="transition duration-150 hover:text-accent-text"
                 >
                   Polityka prywatności
                 </Link>
               </li>
               <li>
-                <Link href="/regulamin" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/regulamin" className="transition duration-150 hover:text-accent-text">
                   Regulamin
                 </Link>
               </li>
               <li>
-                <Link href="/polityka-cookies" className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                <Link href="/polityka-cookies" className="transition duration-150 hover:text-accent-text">
                   Polityka cookies
                 </Link>
               </li>
@@ -155,7 +155,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={openCookieSettings}
-                  className="text-left hover:text-indigo-600 dark:hover:text-indigo-400"
+                  className="text-left transition duration-150 hover:text-accent-text"
                 >
                   Ustawienia cookies
                 </button>
@@ -164,7 +164,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center dark:border-slate-800 dark:text-slate-400">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {SITE_NAME}. Wszelkie prawa zastrzeżone.
           </p>

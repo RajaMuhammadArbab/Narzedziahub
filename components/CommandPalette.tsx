@@ -111,15 +111,15 @@ export function CommandPalette() {
       role="dialog"
       aria-modal="true"
       aria-label="Szybkie wyszukiwanie narzędzi"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/60 p-4 pt-16 backdrop-blur-sm sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#0A0F1C]/65 p-4 pt-16 backdrop-blur-sm sm:pt-24"
       onClick={() => setOpen(false)}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
+        className="w-full max-w-xl overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-          <Search className="h-5 w-5 shrink-0 text-indigo-500" aria-hidden="true" />
+        <div className="flex items-center gap-3 border-b border-line px-5 py-3.5">
+          <Search className="h-5 w-5 shrink-0 text-accent-text" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -127,13 +127,13 @@ export function CommandPalette() {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
             placeholder="Wpisz nazwę narzędzia, wzoru lub tematu (np. faktura, urlop, najem)..."
-            className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none dark:text-white dark:placeholder-slate-500"
+            className="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none"
           />
           <button
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Zamknij wyszukiwarkę"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800"
+            className="rounded-lg p-1 text-muted transition duration-150 hover:bg-surface-muted hover:text-ink"
           >
             <X className="h-4 w-4" />
           </button>
@@ -141,7 +141,7 @@ export function CommandPalette() {
 
         <div className="max-h-96 overflow-y-auto p-2">
           {results.length === 0 ? (
-            <p className="px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            <p className="px-4 py-8 text-center text-sm text-muted">
               Brak wyników dla „{query}”. Spróbuj innego słowa kluczowego.
             </p>
           ) : (
@@ -154,18 +154,16 @@ export function CommandPalette() {
                       type="button"
                       onClick={() => navigate(item.href)}
                       onMouseEnter={() => setActiveIndex(idx)}
-                      className={`flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition ${
-                        isActive
-                          ? 'bg-indigo-50 text-indigo-900 dark:bg-indigo-950/70 dark:text-white'
-                          : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60'
+                      className={`flex w-full items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 text-left transition duration-150 ${
+                        isActive ? 'bg-accent-soft text-ink' : 'text-ink hover:bg-surface-muted/70'
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <span
-                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition duration-150 ${
                             isActive
-                              ? 'bg-indigo-600 text-white'
-                              : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+                              ? 'bg-gradient-to-br from-accent-from to-accent-to text-accent-ink'
+                              : 'bg-surface-muted text-muted'
                           }`}
                         >
                           {item.group === 'Narzędzia' ? (
@@ -178,14 +176,12 @@ export function CommandPalette() {
                         </span>
                         <div className="min-w-0">
                           <p className="truncate text-sm font-semibold">{item.title}</p>
-                          <p className="truncate text-xs text-slate-500 dark:text-slate-400">
-                            {item.subtitle}
-                          </p>
+                          <p className="truncate text-xs text-muted">{item.subtitle}</p>
                         </div>
                       </div>
                       <ArrowRight
-                        className={`h-4 w-4 shrink-0 transition ${
-                          isActive ? 'text-indigo-600 dark:text-indigo-400' : 'opacity-30'
+                        className={`h-4 w-4 shrink-0 transition duration-150 ${
+                          isActive ? 'translate-x-0.5 text-accent-text' : 'text-muted opacity-40'
                         }`}
                       />
                     </button>
@@ -196,7 +192,7 @@ export function CommandPalette() {
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-4 py-2 text-[11px] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+        <div className="flex items-center justify-between border-t border-line bg-surface-muted/60 px-5 py-2.5 text-[11px] text-muted">
           <span>Nawigacja: ↑ ↓ oraz Enter</span>
           <span>ESC aby zamknąć</span>
         </div>

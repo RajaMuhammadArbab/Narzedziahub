@@ -26,7 +26,7 @@ export function WorkingDaysCalculatorTool() {
         <div>
           <label
             htmlFor="wd-start"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
             Data początkowa (włącznie)
           </label>
@@ -41,7 +41,7 @@ export function WorkingDaysCalculatorTool() {
         <div>
           <label
             htmlFor="wd-end"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
             Data końcowa (włącznie)
           </label>
@@ -57,60 +57,58 @@ export function WorkingDaysCalculatorTool() {
 
       {result && (
         <>
-          <div className="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-6 text-white shadow-md">
+          <div className="result-banner">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-indigo-100">
+                <p className="text-xs font-semibold uppercase tracking-wider opacity-85">
                   Liczba dni roboczych w okresie
                 </p>
                 <p className="mt-1 font-heading text-4xl font-extrabold sm:text-5xl">
                   {result.workingDays} dni roboczych
                 </p>
-                <p className="mt-1 text-sm text-indigo-100">
+                <p className="mt-1.5 text-sm opacity-90">
                   Wymiar czasu pracy (8 godz./dzień):{' '}
-                  <strong className="text-white">{result.workingHours8h} godzin</strong>
+                  <strong>{result.workingHours8h} godzin</strong>
                 </p>
               </div>
               <CopyButton
                 text={summary}
                 label="Kopiuj wynik"
-                className="border-white/30 bg-white/15 text-white hover:bg-white/25 dark:border-white/30 dark:bg-white/15 dark:text-white"
+                className="border-white/25 bg-white/15 text-current hover:bg-white/25 dark:border-black/15 dark:bg-black/10"
               />
             </div>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-              <p className="text-xs text-slate-500 dark:text-slate-400">Wszystkie dni kalendarzowe</p>
-              <p className="mt-1 font-heading text-2xl font-bold text-slate-900 dark:text-white">
+            <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+              <p className="text-xs text-muted">Wszystkie dni kalendarzowe</p>
+              <p className="mt-1 font-heading text-2xl font-bold text-ink">
                 {result.totalCalendarDays}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-              <p className="text-xs text-slate-500 dark:text-slate-400">Soboty i niedziele</p>
-              <p className="mt-1 font-heading text-2xl font-bold text-slate-900 dark:text-white">
+            <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+              <p className="text-xs text-muted">Soboty i niedziele</p>
+              <p className="mt-1 font-heading text-2xl font-bold text-ink">
                 {result.weekendDays}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Święta w dni robocze (pn–pt)
-              </p>
-              <p className="mt-1 font-heading text-2xl font-bold text-slate-900 dark:text-white">
+            <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+              <p className="text-xs text-muted">Święta w dni robocze (pn–pt)</p>
+              <p className="mt-1 font-heading text-2xl font-bold text-ink">
                 {result.holidayDaysOnWeekdays}
               </p>
             </div>
           </div>
 
           {result.holidaysInPeriod.length > 0 && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-              <h2 className="font-heading text-sm font-bold text-slate-900 dark:text-white">
+            <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+              <h2 className="font-heading text-sm font-bold text-ink">
                 Święta przypadające w wybranym zakresie ({result.holidaysInPeriod.length}):
               </h2>
-              <ul className="mt-2 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+              <ul className="mt-2 space-y-1 text-sm text-muted">
                 {result.holidaysInPeriod.map((h) => (
                   <li key={h.date}>
-                    <strong>{formatPolishDate(h.date)}</strong> ({h.dayOfWeekName}) – {h.name}
+                    <strong className="text-ink">{formatPolishDate(h.date)}</strong> ({h.dayOfWeekName}) – {h.name}
                   </li>
                 ))}
               </ul>

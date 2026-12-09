@@ -9,7 +9,12 @@ import { calculateCountdown, countWorkingDays, getIsoWeekInfo } from '../dates.t
 import { calculateFuel, calculateVat } from '../finance.ts';
 import { computeEasterSunday, formatUtcIso, getPolishHolidays } from '../holidays.ts';
 import { calculateInvoiceTotals } from '../invoice.ts';
-import { calculateNoticePeriod, calculateVacationEntitlement } from '../labor-law.ts';
+import {
+  calculateNoticePeriod,
+  calculateVacationEntitlement,
+  calculateVacationEquivalent,
+} from '../labor-law.ts';
+import { calculatePolishSalary, MIN_WAGE_2027_UOP } from '../salary.ts';
 import { analyzeText } from '../text-stats.ts';
 
 test('Easter Sunday algorithm computes accurate 2027 & 2026 dates', () => {
@@ -182,4 +187,44 @@ test('Bundled Roboto TTF font embeds in pdf-lib with Polish diacritics', async (
   page.drawText('Zażółć gęślą jaźń ĄĆĘŁŃÓŚŹŻ', { x: 40, y: 700, font, size: 12 });
   const saved = await pdfDoc.save();
   assert.ok(saved.byteLength > 1000);
+});
+
+test('2027 salary calculator computes exact minimum wage net pay', () => {
+  const res = calculatePolishSalary({
+    grossAmount: MIN_WAGE_2027_UOP,
+    contractType: 'uop',
+    under26: false,
+    pit2: true,
+    remoteWorkKuo: false,
+    ppkEmployeePercent: 0,
+  });
+  assert.equal(res.gross, 4950);
+  assert.equal(res.totalSocialZUs, 678.65);
+  assert.equal(res.healthZUs, 384.42);
+  assert.equal(res.pitAdvance, 183);
+  assert.equal(res.net, 3703.93);
+
+  const student = calculatePolishSalary({
+    grossAmount: 3230,
+    contractType: 'zlecenie',
+    under26: true,
+    pit2: false,
+    remoteWorkKuo: false,
+    ppkEmployeePercent: 0,
+    studentZlecenie: true,
+  });
+  assert.equal(student.net, 3230);
+  assert.equal(student.totalSocialZUs, 0);
+});
+
+test('2027 vacation equivalent calculator computes daily and total gross', () => {
+  const eq = calculateVacationEquivalent({
+    monthlyGrossSalary: 4950,
+    unusedDays: 5,
+    fteRatio: 1,
+    year: 2027,
+  });
+  assert.ok(eq.coefficientFullTime > 20 && eq.coefficientFullTime < 22);
+  assert.ok(eq.dailyRateGross > 200);
+  assert.equal(eq.totalEquivalentGross, Math.round(eq.dailyRateGross * 5 * 100) / 100);
 });

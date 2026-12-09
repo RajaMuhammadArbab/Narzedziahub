@@ -1,4 +1,4 @@
-import { formatPolishDate, parseIsoDate } from './dates';
+import { countWorkingDays, formatPolishDate, parseIsoDate } from './dates';
 import { addUtcDays, formatUtcIso, getPolishHolidayMap } from './holidays';
 
 export type EducationLevel =
@@ -200,5 +200,55 @@ export function calculateNoticePeriod(input: NoticePeriodInput): NoticePeriodRes
       'Przy zatrudnieniu u danego pracodawcy wynoszącym co najmniej 3 lata okres wypowiedzenia wynosi 3 miesiące i kończy się w ostatni dzień miesiąca (art. 36 § 1 pkt 3 KP).',
     endDateIso: endUtc ? formatUtcIso(endUtc) : null,
     endDatePolish: endUtc ? formatPolishDate(formatUtcIso(endUtc)) : null,
+  };
+}
+
+export interface VacationEquivalentInput {
+  monthlyGrossSalary: number;
+  unusedDays: number;
+  fteRatio: number;
+  year?: number;
+  customCoefficient?: number;
+}
+
+export interface VacationEquivalentResult {
+  coefficientFullTime: number;
+  coefficientForFte: number;
+  dailyRateGross: number;
+  hourlyRateGross: number;
+  totalEquivalentGross: number;
+}
+
+/**
+ * Oblicza ekwiwalent pieniężny za niewykorzystany urlop wypoczynkowy.
+ * Współczynnik urlopowy wyliczamy jako liczba dni roboczych w roku / 12 (proporcjonalnie do etatu).
+ */
+export function calculateVacationEquivalent(
+  input: VacationEquivalentInput
+): VacationEquivalentResult {
+  const year = input.year || 2027;
+  const wd = countWorkingDays(`${year}-01-01`, `${year}-12-31`);
+  const defaultCoeff = wd ? Math.round((wd.workingDays / 12) * 100) / 100 : 21;
+
+  const coefficientFullTime =
+    input.customCoefficient && input.customCoefficient > 0 ? input.customCoefficient : defaultCoeff;
+
+  const safeFte = Math.min(1, Math.max(0.01, input.fteRatio || 1));
+  const coefficientForFte = Math.round(coefficientFullTime * safeFte * 100) / 100;
+
+  const salary = Math.max(0, input.monthlyGrossSalary || 0);
+  const days = Math.max(0, input.unusedDays || 0);
+
+  const dailyRateGross =
+    coefficientForFte > 0 ? Math.round((salary / coefficientForFte) * 100) / 100 : 0;
+  const hourlyRateGross = Math.round((dailyRateGross / 8) * 100) / 100;
+  const totalEquivalentGross = Math.round(dailyRateGross * days * 100) / 100;
+
+  return {
+    coefficientFullTime,
+    coefficientForFte,
+    dailyRateGross,
+    hourlyRateGross,
+    totalEquivalentGross,
   };
 }

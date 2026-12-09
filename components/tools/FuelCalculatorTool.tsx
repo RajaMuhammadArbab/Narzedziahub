@@ -39,10 +39,10 @@ export function FuelCalculatorTool() {
         <button
           type="button"
           onClick={() => setMode('trip-cost')}
-          className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`rounded-xl px-4 py-2 text-sm font-semibold transition duration-150 ${
             mode === 'trip-cost'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+              ? 'bg-gradient-to-r from-accent-from to-accent-to text-accent-ink shadow-sm'
+              : 'border border-line bg-surface-muted/70 text-ink hover:bg-surface-muted'
           }`}
         >
           Policz koszt podróży (znam spalanie)
@@ -50,10 +50,10 @@ export function FuelCalculatorTool() {
         <button
           type="button"
           onClick={() => setMode('consumption')}
-          className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+          className={`rounded-xl px-4 py-2 text-sm font-semibold transition duration-150 ${
             mode === 'consumption'
-              ? 'bg-indigo-600 text-white shadow-sm'
-              : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+              ? 'bg-gradient-to-r from-accent-from to-accent-to text-accent-ink shadow-sm'
+              : 'border border-line bg-surface-muted/70 text-ink hover:bg-surface-muted'
           }`}
         >
           Policz średnie spalanie (znam litry)
@@ -64,7 +64,7 @@ export function FuelCalculatorTool() {
         <div>
           <label
             htmlFor="fuel-distance"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
             Dystans (km)
           </label>
@@ -83,9 +83,9 @@ export function FuelCalculatorTool() {
           <div>
             <label
               htmlFor="fuel-avg"
-              className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+              className="mb-1.5 block text-sm font-semibold text-ink"
             >
-              Średnie spalanie (l / 100 km)
+              Spalanie (l/100 km)
             </label>
             <input
               id="fuel-avg"
@@ -101,9 +101,9 @@ export function FuelCalculatorTool() {
           <div>
             <label
               htmlFor="fuel-liters"
-              className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+              className="mb-1.5 block text-sm font-semibold text-ink"
             >
-              Zatankowane paliwo (litry)
+              Paliwo (litry)
             </label>
             <input
               id="fuel-liters"
@@ -120,9 +120,9 @@ export function FuelCalculatorTool() {
         <div>
           <label
             htmlFor="fuel-price"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
-            Cena paliwa (zł / litr)
+            Cena (zł / litr)
           </label>
           <input
             id="fuel-price"
@@ -138,9 +138,9 @@ export function FuelCalculatorTool() {
         <div>
           <label
             htmlFor="fuel-passengers"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
-            Liczba osób w aucie
+            Liczba osób
           </label>
           <input
             id="fuel-passengers"
@@ -154,10 +154,10 @@ export function FuelCalculatorTool() {
         </div>
       </div>
 
-      <div className="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-6 text-white shadow-md">
+      <div className="result-banner">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-100">
+            <p className="text-xs font-semibold uppercase tracking-wider opacity-85">
               {mode === 'trip-cost' ? 'Szacowany koszt przejazdu' : 'Średnie spalanie auta'}
             </p>
             <p className="mt-1 font-heading text-4xl font-extrabold sm:text-5xl">
@@ -165,36 +165,35 @@ export function FuelCalculatorTool() {
                 ? `${formatPln(result.totalCost)} zł`
                 : `${result.avgConsumptionPer100} l / 100 km`}
             </p>
-            <p className="mt-1 text-sm text-indigo-100">
-              Zużycie na trasie: <strong className="text-white">{result.totalLiters} l</strong> •
-              Koszt całkowity:{' '}
-              <strong className="text-white">{formatPln(result.totalCost)} zł</strong>
+            <p className="mt-1.5 text-sm opacity-90">
+              Zużycie na trasie: <strong>{result.totalLiters} l</strong> • Koszt całkowity:{' '}
+              <strong>{formatPln(result.totalCost)} zł</strong>
             </p>
           </div>
           <CopyButton
             text={summary}
             label="Kopiuj wyliczenie"
-            className="border-white/30 bg-white/15 text-white hover:bg-white/25 dark:border-white/30 dark:bg-white/15 dark:text-white"
+            className="border-white/25 bg-white/15 text-current hover:bg-white/25 dark:border-black/15 dark:bg-black/10"
           />
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Średnie spalanie</p>
-          <p className="mt-1 font-heading text-xl font-bold text-slate-900 dark:text-white">
+        <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+          <p className="text-xs text-muted">Średnie spalanie</p>
+          <p className="mt-1 font-heading text-xl font-bold text-ink">
             {result.avgConsumptionPer100} l/100 km
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Koszt przejechania 100 km</p>
-          <p className="mt-1 font-heading text-xl font-bold text-slate-900 dark:text-white">
+        <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+          <p className="text-xs text-muted">Koszt przejechania 100 km</p>
+          <p className="mt-1 font-heading text-xl font-bold text-ink">
             {formatPln(result.costPer100Km)} zł
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Koszt na 1 osobę</p>
-          <p className="mt-1 font-heading text-xl font-bold text-slate-900 dark:text-white">
+        <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+          <p className="text-xs text-muted">Koszt na 1 osobę</p>
+          <p className="mt-1 font-heading text-xl font-bold text-ink">
             {formatPln(result.costPerPerson)} zł
           </p>
         </div>

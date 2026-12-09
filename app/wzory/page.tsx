@@ -20,41 +20,41 @@ export default function TemplatesIndexPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
       <JsonLd data={buildBreadcrumbSchema(breadcrumbs)} />
       <Breadcrumbs items={breadcrumbs} />
 
       <header className="mb-10">
-        <h1 className="font-heading text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="break-words font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
           Wzory pism i dokumentów po polsku
         </h1>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">
           Wybierz potrzebny wzór, wypełnij pola bezpośrednio na stronie, a następnie skopiuj gotowy
           tekst albo pobierz estetyczny dokument PDF.
         </p>
       </header>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {DOCUMENT_TEMPLATES.map((tpl) => (
           <Link
             key={tpl.slug}
             href={`/wzory/${tpl.slug}`}
-            className="group card-surface flex flex-col justify-between p-6 transition duration-200 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md dark:hover:border-indigo-700"
+            className="group card-surface flex flex-col justify-between p-6 transition duration-200 hover:-translate-y-1 hover:border-accent-from/50 hover:shadow-lg"
           >
             <div>
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent-soft text-accent-text">
                 <FileText className="h-5 w-5" aria-hidden="true" />
               </span>
-              <h2 className="mt-4 font-heading text-lg font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+              <h2 className="mt-5 font-heading text-lg font-bold text-ink transition duration-150 group-hover:text-accent-text">
                 {tpl.shortTitle}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 {tpl.description}
               </p>
             </div>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-indigo-400">
+            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-text">
               Wypełnij wzór
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </span>
           </Link>
         ))}

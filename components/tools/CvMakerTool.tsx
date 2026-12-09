@@ -82,12 +82,12 @@ export function CvMakerTool() {
   };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12">
+    <div className="space-y-8">
       {/* Formularz CV */}
-      <div className="space-y-6 lg:col-span-6">
-        <div className="grid gap-3 sm:grid-cols-2">
+      <div className="space-y-6">
+        <div className="grid gap-3.5 sm:grid-cols-2">
           <div>
-            <label htmlFor="cv-name" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="cv-name" className="mb-1 block text-xs font-semibold text-ink">
               Imię i nazwisko
             </label>
             <input
@@ -99,7 +99,7 @@ export function CvMakerTool() {
             />
           </div>
           <div>
-            <label htmlFor="cv-title" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="cv-title" className="mb-1 block text-xs font-semibold text-ink">
               Stanowisko / nagłówek
             </label>
             <input
@@ -111,7 +111,7 @@ export function CvMakerTool() {
             />
           </div>
           <div>
-            <label htmlFor="cv-email" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="cv-email" className="mb-1 block text-xs font-semibold text-ink">
               E-mail
             </label>
             <input
@@ -123,7 +123,7 @@ export function CvMakerTool() {
             />
           </div>
           <div>
-            <label htmlFor="cv-phone" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="cv-phone" className="mb-1 block text-xs font-semibold text-ink">
               Telefon
             </label>
             <input
@@ -135,7 +135,7 @@ export function CvMakerTool() {
             />
           </div>
           <div>
-            <label htmlFor="cv-city" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="cv-city" className="mb-1 block text-xs font-semibold text-ink">
               Miasto
             </label>
             <input
@@ -147,7 +147,7 @@ export function CvMakerTool() {
             />
           </div>
           <div>
-            <label htmlFor="cv-links" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="cv-links" className="mb-1 block text-xs font-semibold text-ink">
               LinkedIn / Portfolio
             </label>
             <input
@@ -161,7 +161,7 @@ export function CvMakerTool() {
         </div>
 
         <div>
-          <label htmlFor="cv-summary" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label htmlFor="cv-summary" className="mb-1 block text-xs font-semibold text-ink">
             Podsumowanie zawodowe
           </label>
           <textarea
@@ -176,7 +176,7 @@ export function CvMakerTool() {
         {/* Doświadczenie */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="font-heading text-sm font-bold text-slate-900 dark:text-white">
+            <h2 className="font-heading text-sm font-bold text-ink">
               Doświadczenie zawodowe
             </h2>
             <button type="button" onClick={addExperience} className="btn-secondary px-3 py-1.5 text-xs">
@@ -187,7 +187,7 @@ export function CvMakerTool() {
           {experience.map((exp) => (
             <div
               key={exp.id}
-              className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/60"
+              className="space-y-2.5 rounded-2xl border border-line bg-surface-muted/60 p-4"
             >
               <div className="flex items-center justify-between gap-2">
                 <input
@@ -205,12 +205,12 @@ export function CvMakerTool() {
                   type="button"
                   aria-label="Usuń doświadczenie"
                   onClick={() => setExperience((prev) => prev.filter((x) => x.id !== exp.id))}
-                  className="rounded-lg p-2 text-slate-400 hover:text-rose-600"
+                  className="rounded-lg p-2 text-muted transition duration-150 hover:text-rose-600"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid gap-2.5 sm:grid-cols-2">
                 <input
                   type="text"
                   placeholder="Nazwa firmy"
@@ -252,7 +252,7 @@ export function CvMakerTool() {
         {/* Wykształcenie */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="font-heading text-sm font-bold text-slate-900 dark:text-white">
+            <h2 className="font-heading text-sm font-bold text-ink">
               Wykształcenie
             </h2>
             <button type="button" onClick={addEducation} className="btn-secondary px-3 py-1.5 text-xs">
@@ -263,7 +263,7 @@ export function CvMakerTool() {
           {education.map((edu) => (
             <div
               key={edu.id}
-              className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/60"
+              className="space-y-2.5 rounded-2xl border border-line bg-surface-muted/60 p-4"
             >
               <div className="flex items-center justify-between gap-2">
                 <input
@@ -281,12 +281,12 @@ export function CvMakerTool() {
                   type="button"
                   aria-label="Usuń wykształcenie"
                   onClick={() => setEducation((prev) => prev.filter((x) => x.id !== edu.id))}
-                  className="rounded-lg p-2 text-slate-400 hover:text-rose-600"
+                  className="rounded-lg p-2 text-muted transition duration-150 hover:text-rose-600"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid gap-2.5 sm:grid-cols-2">
                 <input
                   type="text"
                   placeholder="Kierunek i tytuł"
@@ -314,9 +314,9 @@ export function CvMakerTool() {
           ))}
         </div>
 
-        <div className="grid gap-3">
+        <div className="grid gap-3.5">
           <div>
-            <label htmlFor="cv-skills" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="cv-skills" className="mb-1 block text-xs font-semibold text-ink">
               Umiejętności (oddzielone przecinkami)
             </label>
             <textarea
@@ -328,7 +328,7 @@ export function CvMakerTool() {
             />
           </div>
           <div>
-            <label htmlFor="cv-langs" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="cv-langs" className="mb-1 block text-xs font-semibold text-ink">
               Języki obce
             </label>
             <input
@@ -340,7 +340,7 @@ export function CvMakerTool() {
             />
           </div>
           <div>
-            <label htmlFor="cv-rodo" className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="cv-rodo" className="mb-1 block text-xs font-semibold text-ink">
               Klauzula RODO
             </label>
             <textarea
@@ -355,10 +355,10 @@ export function CvMakerTool() {
       </div>
 
       {/* Podgląd na żywo */}
-      <div className="space-y-4 lg:col-span-6">
-        <div className="flex items-center justify-between">
-          <h2 className="font-heading text-base font-bold text-slate-900 dark:text-white">
-            Podgląd na żywo
+      <div className="space-y-4 border-t border-line pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-heading text-base font-bold text-ink">
+            Podgląd na żywo (A4)
           </h2>
           <button
             type="button"
@@ -371,11 +371,11 @@ export function CvMakerTool() {
           </button>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-md">
-          <div className="bg-indigo-900 px-6 py-5 text-white">
+        <div className="overflow-hidden rounded-2xl border border-line bg-white text-slate-900 shadow-md">
+          <div className="bg-slate-900 px-6 py-5 text-white">
             <h3 className="font-heading text-2xl font-bold">{fullName || 'Imię i Nazwisko'}</h3>
-            {jobTitle && <p className="mt-0.5 text-sm text-indigo-100">{jobTitle}</p>}
-            <p className="mt-2.5 text-xs text-indigo-200">
+            {jobTitle && <p className="mt-0.5 text-sm text-teal-200">{jobTitle}</p>}
+            <p className="mt-2.5 text-xs text-slate-300">
               {[email, phone, city, links].filter(Boolean).join(' • ')}
             </p>
           </div>
@@ -383,7 +383,7 @@ export function CvMakerTool() {
           <div className="space-y-4 p-6 text-xs leading-relaxed">
             {summary.trim() && (
               <div>
-                <h4 className="border-b border-slate-200 pb-1 font-heading text-xs font-bold uppercase tracking-wider text-indigo-700">
+                <h4 className="border-b border-slate-200 pb-1 font-heading text-xs font-bold uppercase tracking-wider text-teal-800">
                   Podsumowanie zawodowe
                 </h4>
                 <p className="mt-1.5 whitespace-pre-line text-slate-700">{summary}</p>
@@ -392,7 +392,7 @@ export function CvMakerTool() {
 
             {experience.length > 0 && (
               <div>
-                <h4 className="border-b border-slate-200 pb-1 font-heading text-xs font-bold uppercase tracking-wider text-indigo-700">
+                <h4 className="border-b border-slate-200 pb-1 font-heading text-xs font-bold uppercase tracking-wider text-teal-800">
                   Doświadczenie zawodowe
                 </h4>
                 <div className="mt-2 space-y-3">
@@ -414,7 +414,7 @@ export function CvMakerTool() {
 
             {education.length > 0 && (
               <div>
-                <h4 className="border-b border-slate-200 pb-1 font-heading text-xs font-bold uppercase tracking-wider text-indigo-700">
+                <h4 className="border-b border-slate-200 pb-1 font-heading text-xs font-bold uppercase tracking-wider text-teal-800">
                   Wykształcenie
                 </h4>
                 <div className="mt-2 space-y-2">
@@ -433,7 +433,7 @@ export function CvMakerTool() {
 
             {skills.trim() && (
               <div>
-                <h4 className="border-b border-slate-200 pb-1 font-heading text-xs font-bold uppercase tracking-wider text-indigo-700">
+                <h4 className="border-b border-slate-200 pb-1 font-heading text-xs font-bold uppercase tracking-wider text-teal-800">
                   Umiejętności
                 </h4>
                 <p className="mt-1.5 text-slate-700">{skills}</p>
@@ -442,7 +442,7 @@ export function CvMakerTool() {
 
             {languages.trim() && (
               <div>
-                <h4 className="border-b border-slate-200 pb-1 font-heading text-xs font-bold uppercase tracking-wider text-indigo-700">
+                <h4 className="border-b border-slate-200 pb-1 font-heading text-xs font-bold uppercase tracking-wider text-teal-800">
                   Języki obce
                 </h4>
                 <p className="mt-1.5 text-slate-700">{languages}</p>

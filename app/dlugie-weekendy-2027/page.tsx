@@ -50,40 +50,40 @@ export default function LongWeekends2027Page() {
       faqs={FAQS}
     >
       <div className="space-y-5">
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           {suggestions.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-950/60"
+              className="flex flex-col justify-between rounded-2xl border border-line bg-surface-muted/60 p-5"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                  <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-bold text-accent-text">
                     {item.periodLabel}
                   </span>
-                  <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                    {item.leaveDaysRequired} dni urlopu → {item.totalDaysOff} dni wolnego
+                  <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-bold text-amber-700 dark:text-amber-300">
+                    {item.leaveDaysRequired} dni urlopu → {item.totalDaysOff} wolnego
                   </span>
                 </div>
 
-                <h2 className="mt-3 font-heading text-lg font-bold text-slate-900 dark:text-white">
+                <h2 className="mt-3 font-heading text-lg font-bold text-ink">
                   {item.title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   {item.description}
                 </p>
               </div>
 
-              <div className="mt-4 border-t border-slate-200 pt-3 dark:border-slate-800">
-                <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  <CalendarCheck2 className="h-4 w-4 text-indigo-500" aria-hidden="true" />
+              <div className="mt-4 border-t border-line pt-3">
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-ink">
+                  <CalendarCheck2 className="h-4 w-4 text-accent-text" aria-hidden="true" />
                   Kiedy wziąć urlop:
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {item.recommendedLeaveDates.map((d) => (
                     <span
                       key={d}
-                      className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                      className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs font-medium text-ink"
                     >
                       {d}
                     </span>
@@ -94,10 +94,10 @@ export default function LongWeekends2027Page() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-indigo-200 bg-indigo-50/70 p-4 dark:border-indigo-900/60 dark:bg-indigo-950/30">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface-muted/60 p-4">
           <div className="flex items-center gap-3">
-            <Palmtree className="h-5 w-5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
-            <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+            <Palmtree className="h-5 w-5 text-accent-text" aria-hidden="true" />
+            <p className="text-sm font-medium text-ink">
               Nie wiesz, czy masz w tym roku 20 czy 26 dni urlopu wypoczynkowego?
             </p>
           </div>

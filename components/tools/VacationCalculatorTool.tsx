@@ -42,7 +42,7 @@ export function VacationCalculatorTool() {
         <div className="sm:col-span-2">
           <label
             htmlFor="edu-level"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
             Najwyższy ukończony poziom edukacji
           </label>
@@ -63,9 +63,9 @@ export function VacationCalculatorTool() {
         <div>
           <label
             htmlFor="work-years"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
-            Staż pracy – pełne lata (poza okresem nauki)
+            Staż pracy – pełne lata (poza nauką)
           </label>
           <input
             id="work-years"
@@ -81,7 +81,7 @@ export function VacationCalculatorTool() {
         <div>
           <label
             htmlFor="work-months"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
             Dodatkowe miesiące pracy
           </label>
@@ -99,7 +99,7 @@ export function VacationCalculatorTool() {
         <div>
           <label
             htmlFor="fte-ratio"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
             Wymiar etatu
           </label>
@@ -120,9 +120,9 @@ export function VacationCalculatorTool() {
         <div>
           <label
             htmlFor="months-worked"
-            className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
-            Liczba miesięcy zatrudnienia w tym roku (1–12)
+            Miesiące zatrudnienia w tym roku (1–12)
           </label>
           <input
             id="months-worked"
@@ -139,56 +139,56 @@ export function VacationCalculatorTool() {
       </div>
 
       {/* Wynik */}
-      <div className="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-6 text-white shadow-md">
+      <div className="result-banner">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-100">
+            <p className="text-xs font-semibold uppercase tracking-wider opacity-85">
               Przysługujący wymiar urlopu
             </p>
             <p className="mt-1 font-heading text-4xl font-extrabold sm:text-5xl">
               {result.proportionalDays} {result.proportionalDays === 1 ? 'dzień' : 'dni'}
             </p>
-            <p className="mt-1 text-sm text-indigo-100">
+            <p className="mt-1.5 text-sm opacity-90">
               Odpowiada to {result.hoursEquivalent} godzinom urlopu (przy normie 8 godz./dzień).
             </p>
           </div>
           <CopyButton
             text={copyText}
             label="Kopiuj wynik"
-            className="border-white/30 bg-white/15 text-white hover:bg-white/25 dark:border-white/30 dark:bg-white/15 dark:text-white"
+            className="border-white/25 bg-white/15 text-current hover:bg-white/25 dark:border-black/15 dark:bg-black/10"
           />
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Łączny staż urlopowy</p>
-          <p className="mt-1 font-heading text-xl font-bold text-slate-900 dark:text-white">
+        <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+          <p className="text-xs text-muted">Łączny staż urlopowy</p>
+          <p className="mt-1 font-heading text-xl font-bold text-ink">
             {result.combinedSeniorityYears} lat
           </p>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-muted">
             (szkoła: {result.educationYears} + praca: {result.workYearsTotal})
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Próg bazowy (cały etat)</p>
-          <p className="mt-1 font-heading text-xl font-bold text-slate-900 dark:text-white">
+        <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+          <p className="text-xs text-muted">Próg bazowy (cały etat)</p>
+          <p className="mt-1 font-heading text-xl font-bold text-ink">
             {result.baseFullTimeDays} dni / rok
           </p>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-muted">
             {result.baseFullTimeDays === 26
               ? 'Osiągnięto próg 10 lat stażu'
               : `Do 26 dni brakuje ok. ${result.yearsMissingFor26} lat`}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-          <p className="text-xs text-slate-500 dark:text-slate-400">Wymiar dla etatu (cały rok)</p>
-          <p className="mt-1 font-heading text-xl font-bold text-slate-900 dark:text-white">
+        <div className="rounded-2xl border border-line bg-surface-muted/60 p-4">
+          <p className="text-xs text-muted">Wymiar dla etatu (cały rok)</p>
+          <p className="mt-1 font-heading text-xl font-bold text-ink">
             {result.fteAdjustedDays} dni
           </p>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+          <p className="mt-0.5 text-xs text-muted">
             Z zaokrągleniem w górę wg KP
           </p>
         </div>

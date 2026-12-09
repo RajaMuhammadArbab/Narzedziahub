@@ -61,6 +61,29 @@ export const TOOLS: ToolMeta[] = [
     relatedSlugs: ['kalkulator-okresu-wypowiedzenia', 'kalkulator-urlopu-wypoczynkowego', 'kreator-cv'],
   },
   {
+    slug: 'kalkulator-wynagrodzen-2027',
+    title: 'Kalkulator wynagrodzeń brutto–netto 2027 (UoP i Zlecenie)',
+    shortTitle: 'Kalkulator wynagrodzeń 2027',
+    description:
+      'Przelicz pensję brutto na netto (na rękę) według stawek 2027, w tym płacy minimalnej 4 950 zł. Uwzględnia ZUS, PIT-2, ulgę dla młodych i PPK.',
+    category: 'Praca i urlop',
+    icon: 'Briefcase',
+    popular: true,
+    keywords: ['brutto netto 2027', 'wynagrodzenie', 'płaca minimalna 2027', 'pensja', 'zus', 'pit'],
+    relatedSlugs: ['kalkulator-urlopu-wypoczynkowego', 'kalkulator-okresu-wypowiedzenia', 'kalkulator-ekwiwalentu-za-urlop'],
+  },
+  {
+    slug: 'kalkulator-ekwiwalentu-za-urlop',
+    title: 'Kalkulator ekwiwalentu za niewykorzystany urlop 2027',
+    shortTitle: 'Ekwiwalent za urlop 2027',
+    description:
+      'Oblicz kwotę brutto ekwiwalentu za niewykorzystane dni urlopu wypoczynkowego z aktualnym współczynnikiem urlopowym na 2027 rok.',
+    category: 'Praca i urlop',
+    icon: 'Palmtree',
+    keywords: ['ekwiwalent za urlop 2027', 'współczynnik urlopowy 2027', 'urlop wypoczynkowy', 'rozwiązanie umowy'],
+    relatedSlugs: ['kalkulator-urlopu-wypoczynkowego', 'kalkulator-okresu-wypowiedzenia', 'kalkulator-wynagrodzen-2027'],
+  },
+  {
     slug: 'kalkulator-urlopu-wypoczynkowego',
     title: 'Kalkulator urlopu wypoczynkowego 2027',
     shortTitle: 'Kalkulator urlopu',

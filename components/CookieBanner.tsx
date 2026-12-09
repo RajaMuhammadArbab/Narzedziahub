@@ -113,26 +113,26 @@ export function CookieBanner() {
       aria-labelledby="cookie-banner-title"
       className="fixed inset-x-0 bottom-0 z-50 p-4 sm:p-6"
     >
-      <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-5 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+      <div className="card-soft-glass mx-auto max-w-4xl p-5 shadow-2xl sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-text">
               <Cookie className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <h2
                 id="cookie-banner-title"
-                className="font-heading text-base font-bold text-slate-900 dark:text-white"
+                className="font-heading text-base font-bold text-ink"
               >
                 Szanujemy Twoją prywatność (RODO i cookies)
               </h2>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-1 text-sm leading-relaxed text-muted">
                 Używamy niezbędnej pamięci lokalnej (np. do zapamiętania motywu jasnego/ciemnego).
                 Opcjonalne pliki cookies analityczne i reklamowe uruchamiamy wyłącznie po Twojej
                 zgodzie. Więcej informacji znajdziesz w{' '}
                 <Link
                   href="/polityka-cookies"
-                  className="font-medium text-indigo-600 underline hover:text-indigo-500 dark:text-indigo-400"
+                  className="font-semibold text-accent-text underline hover:opacity-80"
                 >
                   Polityce cookies
                 </Link>
@@ -146,7 +146,7 @@ export function CookieBanner() {
               type="button"
               onClick={() => setVisible(false)}
               aria-label="Zamknij ustawienia cookies"
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800"
+              className="rounded-lg p-1.5 text-muted transition duration-150 hover:bg-surface-muted hover:text-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -154,27 +154,27 @@ export function CookieBanner() {
         </div>
 
         {showSettings && (
-          <div className="mt-4 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
+          <div className="mt-4 space-y-3 rounded-2xl border border-line bg-surface-muted/60 p-4">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                <p className="text-sm font-semibold text-ink">
                   Niezbędne (zawsze aktywne)
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-muted">
                   Zapamiętanie trybu ciemnego oraz Twoich decyzji dotyczących zgody.
                 </p>
               </div>
-              <span className="rounded-lg bg-emerald-100 px-2.5 py-1 text-xs font-medium text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              <span className="rounded-lg bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-text">
                 Aktywne
               </span>
             </div>
 
-            <label className="flex cursor-pointer items-center justify-between gap-4 border-t border-slate-200 pt-3 dark:border-slate-800">
+            <label className="flex cursor-pointer items-center justify-between gap-4 border-t border-line pt-3">
               <div>
-                <span className="block text-sm font-semibold text-slate-900 dark:text-white">
+                <span className="block text-sm font-semibold text-ink">
                   Analityczne
                 </span>
-                <span className="block text-xs text-slate-500 dark:text-slate-400">
+                <span className="block text-xs text-muted">
                   Pomagają zrozumieć, które narzędzia są najchętniej wybierane (anonimowe statystyki).
                 </span>
               </div>
@@ -182,16 +182,16 @@ export function CookieBanner() {
                 type="checkbox"
                 checked={analytics}
                 onChange={(e) => setAnalytics(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="h-4 w-4 rounded border-line accent-teal-600 focus:ring-accent-from"
               />
             </label>
 
-            <label className="flex cursor-pointer items-center justify-between gap-4 border-t border-slate-200 pt-3 dark:border-slate-800">
+            <label className="flex cursor-pointer items-center justify-between gap-4 border-t border-line pt-3">
               <div>
-                <span className="block text-sm font-semibold text-slate-900 dark:text-white">
+                <span className="block text-sm font-semibold text-ink">
                   Reklamowe
                 </span>
-                <span className="block text-xs text-slate-500 dark:text-slate-400">
+                <span className="block text-xs text-muted">
                   Pozwalają na wyświetlanie reklam wspierających bezpłatne działanie serwisu.
                 </span>
               </div>
@@ -199,7 +199,7 @@ export function CookieBanner() {
                 type="checkbox"
                 checked={advertising}
                 onChange={(e) => setAdvertising(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="h-4 w-4 rounded border-line accent-teal-600 focus:ring-accent-from"
               />
             </label>
           </div>
