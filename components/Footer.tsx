@@ -13,10 +13,25 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="font-heading text-base font-bold text-slate-900 dark:text-white">
-              {SITE_NAME}
-            </p>
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <Link href="/" aria-label={SITE_NAME} className="inline-block">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/logo-light.png"
+                alt={SITE_NAME}
+                width={145}
+                height={32}
+                className="h-7 w-auto dark:hidden"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/logo-dark.png"
+                alt={SITE_NAME}
+                width={145}
+                height={32}
+                className="hidden h-7 w-auto dark:block"
+              />
+            </Link>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               Darmowe polskie narzędzia online, kalkulatory i wzory dokumentów. Wszystko działa
               bezpośrednio w Twojej przeglądarce — szybko, prywatnie i bez rejestracji.
             </p>

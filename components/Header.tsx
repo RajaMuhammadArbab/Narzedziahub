@@ -28,9 +28,25 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
-          className="font-heading text-xl font-extrabold tracking-tight text-slate-900 transition hover:text-indigo-600 dark:text-white dark:hover:text-indigo-400"
+          aria-label={`${SITE_NAME} – strona główna`}
+          className="flex shrink-0 items-center transition hover:opacity-90"
         >
-          {SITE_NAME}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo-light.png"
+            alt={SITE_NAME}
+            width={164}
+            height={36}
+            className="h-8 w-auto dark:hidden sm:h-9"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo-dark.png"
+            alt={SITE_NAME}
+            width={164}
+            height={36}
+            className="hidden h-8 w-auto dark:block sm:h-9"
+          />
         </Link>
 
         <nav aria-label="Nawigacja główna" className="hidden items-center gap-1 lg:flex">
